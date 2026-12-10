@@ -1,6 +1,2 @@
-household-us-flow:
-  pipeline:
-    - flow: household_us_flow
-    - run: datahub.dump.to_datahub
-  schedule:
-    crontab: 0 0 1 1 *
+# Legacy Data Package Pipelines automation retired.
+# Use the gated manual .github/workflows/update.yml workflow.

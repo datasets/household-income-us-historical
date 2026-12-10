@@ -1,0 +1,30 @@
+name: Refresh reviewed Census snapshot
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: census-refresh
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install openpyxl==3.1.5
+      - run: python scripts/fetch.py && python scripts/build.py && python scripts/test_build.py
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+      - name: Commit only validated data
+        run: |
+          if git diff --quiet -- data/ archive/; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/ archive/
+          git commit -m 'Refresh reviewed Census H-1 snapshot'
+          git push

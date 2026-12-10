@@ -1,82 +1,187 @@
 {
   "name": "household-income-us-historical",
-  "title": "Income Limits for Each Fifth and Top 5 Percent of All Households:  1967 to 2016",
-  "description": "Households as of March of the following year. Income in current and 2016 CPI-U-RS adjusted dollars.",
+  "title": "US household income thresholds",
+  "description": "US household income quintile and top-5% thresholds, 1967\u20132025, in 2025 dollars. Census CPS ASEC; all historical variants retained.",
   "sources": [
     {
-      "path": "https://www2.census.gov",
-      "title": "United States Census Bureau"
+      "title": "US Census Bureau, CPS ASEC, Table H-1",
+      "path": "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h01ar.xlsx"
     }
   ],
   "resources": [
     {
-      "name": "household-income-us-historical",
-      "sources": {
-        "path": "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h01ar.xls"
-      },
+      "name": "income-thresholds",
       "path": "data/household-income-us-historical.csv",
-      "format": "xls",
-      "description": "2016 dollars",
+      "format": "csv",
+      "description": "Household counts in thousands and income thresholds in 2025 dollars; 2013 and 2017 retain two source variants.",
       "schema": {
         "fields": [
+          {
+            "name": "Year",
+            "type": "year",
+            "description": "Calendar year; repeated years retain distinct Census methodology variants in source order."
+          },
+          {
+            "name": "Number (thousands)",
+            "type": "number",
+            "description": "Households in thousands as of March of the following year."
+          },
+          {
+            "name": "Lowest",
+            "type": "number",
+            "description": "Upper limit of each fifth (dollars); inflation-adjusted 2025 dollars."
+          },
+          {
+            "name": "Second",
+            "type": "number",
+            "description": "Upper limit of each fifth (dollars); inflation-adjusted 2025 dollars."
+          },
+          {
+            "name": "Third",
+            "type": "number",
+            "description": "Upper limit of each fifth (dollars); inflation-adjusted 2025 dollars."
+          },
+          {
+            "name": "Fourth",
+            "type": "number",
+            "description": "Upper limit of each fifth (dollars); inflation-adjusted 2025 dollars."
+          },
+          {
+            "name": "Top 5 percent",
+            "type": "number",
+            "description": "Lower limit of top 5 percent (dollars); inflation-adjusted 2025 dollars."
+          }
+        ]
+      }
+    },
+    {
+      "name": "source-year-labels",
+      "path": "data/source-year-labels.csv",
+      "format": "csv",
+      "description": "Original Census year labels and footnote markers; Row is the one-based data-row position in income-thresholds.",
+      "schema": {
+        "fields": [
+          {
+            "name": "Row",
+            "type": "integer"
+          },
           {
             "name": "Year",
             "type": "year"
           },
           {
-            "name": "Number (thousands)",
-            "type": "number"
-          },
-          {
-            "name": "Lowest",
-            "type": "number",
-            "description": "Upper limit of each fifth (dollars)"
-          },
-          {
-            "name": "Second",
-            "type": "number",
-            "description": "Upper limit of each fifth (dollars)"
-          },
-          {
-            "name": "Third",
-            "type": "number",
-            "description": "Upper limit of each fifth (dollars)"
-          },
-          {
-            "name": "Fourth",
-            "type": "number",
-            "description": "Upper limit of each fifth (dollars)"
-          },
-          {
-            "name": "Top 5 percent",
-            "type": "number",
-            "description": "Lower limit of top 5 percent (dollars)"
+            "name": "Source label",
+            "type": "string"
           }
-        ]
+        ],
+        "primaryKey": "Row"
       }
     }
   ],
   "views": [
     {
-      "name": "comparison-of-upper-limit-of-each-fifth-and-lower-limit-of-top-5-percent",
-      "title": "Comparison of upper limit of each fifth and lower limit of top 5 percent (2016 dollars)",
-      "resources": [
-        "household-income-us-historical"
-      ],
-      "specType": "simple",
+      "name": "income-thresholds",
+      "title": "US household income thresholds in 2025 dollars",
+      "resourceName": "income-thresholds",
+      "specType": "vega-lite",
       "spec": {
-        "type": "line",
-        "group": "Year",
-        "series": [
-          "Lowest",
-          "Second",
-          "Third",
-          "Fourth",
-          "Top 5 percent"
-        ]
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "variant"
+              }
+            ],
+            "groupby": [
+              "Year"
+            ]
+          },
+          {
+            "filter": "datum.variant === 1"
+          },
+          {
+            "fold": [
+              "Lowest",
+              "Second",
+              "Third",
+              "Fourth",
+              "Top 5 percent"
+            ],
+            "as": [
+              "Threshold",
+              "Income"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "line"
+        },
+        "encoding": {
+          "x": {
+            "field": "Year",
+            "type": "quantitative",
+            "axis": {
+              "format": "d",
+              "title": "Income year"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "y": {
+            "field": "Income",
+            "type": "quantitative",
+            "axis": {
+              "format": "~s",
+              "title": "2025 US dollars"
+            }
+          },
+          "color": {
+            "field": "Threshold",
+            "type": "nominal",
+            "legend": {
+              "orient": "bottom"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "Threshold",
+              "type": "nominal"
+            },
+            {
+              "field": "Income",
+              "type": "quantitative",
+              "format": ",.0f"
+            }
+          ]
+        }
       }
     }
   ],
-  "readme": "Upper limits of incomes for each fifth and lower limit of income for top 5 percent of all housholds from 1967 to 2016.\nThis dataset is acquired from U.S. Census Bureau, Current Population Survey, Annual Social and Economic Supplements. For information on confidentiality protection, sampling error, nonsampling error, and definitions, see //www2.census.gov/programs-surveys/cps/techdocs/cpsmar17.pdf",
-  "collection": "wealth-income-and-inequality"
+  "collection": "wealth-income-and-inequality",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US federal government public domain",
+      "path": "https://www2.census.gov/foia/ds_policies/ds027.pdf"
+    }
+  ],
+  "status": "enriched",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "minRatio": 1,
+      "minRows": 61
+    }
+  }
 }

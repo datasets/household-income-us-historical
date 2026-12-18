@@ -81,7 +81,7 @@
   "views": [
     {
       "name": "income-thresholds",
-      "title": "US household income thresholds in 2025 dollars",
+      "title": "Since 1967 real US household income has risen 137% at the top 5% threshold, 52% at the bottom fifth's",
       "resourceName": "income-thresholds",
       "specType": "vega-lite",
       "spec": {

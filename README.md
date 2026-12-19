@@ -1,4 +1,4 @@
-Annual US household income thresholds from 1967 to 2025, expressed throughout in **2025 dollars**. The series gives the upper income limit for each of the bottom four fifths of households and the lower limit for the top 5%, from the US Census Bureau's Current Population Survey.
+In 2025 a US household needed about $354,000 to be in the top 5%; since 1967 that threshold has risen 137% in real terms, while the bottom fifth's has risen 52%. Annual US household income thresholds from 1967 to 2025, expressed throughout in **2025 dollars**. The series gives the upper income limit for each of the bottom four fifths of households and the lower limit for the top 5%, from the US Census Bureau's Current Population Survey.
 
 ## What stands out
 

@@ -1,7 +1,7 @@
 {
   "name": "household-income-us-historical",
   "title": "US household income thresholds",
-  "description": "Income thresholds for each fifth of US households and for the top 5%, 1967\u20132025, in 2025 dollars, from the Census Bureau. In 2025 a household needed about $354,000 to be in the top 5%.",
+  "description": "In 2025 a US household needed about $354,000 to be in the top 5%; since 1967 that threshold has risen 137% in real terms, while the bottom fifth's has risen 52%. Income thresholds for each fifth of US households and for the top 5%, 1967–2025, in 2025 dollars, from the Census Bureau.",
   "sources": [
     {
       "title": "US Census Bureau, CPS ASEC, Table H-1",
